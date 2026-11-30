@@ -51,11 +51,11 @@ RUN chown -R smartserve:smartserve /app
 USER smartserve:smartserve
 
 # Expose standard Spring Boot HTTP application port
-EXPOSE 8081
+EXPOSE 8080
 
 # Environment variables with container defaults
 # Note: For Docker on Windows host, host.docker.internal connects back to the host MongoDB service
-ENV SPRING_DATA_MONGODB_URI=mongodb://localhost:27017/smartserve_db
+ENV SPRING_DATA_MONGODB_URI=mongodb://host.docker.internal:27017/smartserve_db
 ENV SMARTSERVE_ADMIN_USER=admin
 ENV SMARTSERVE_ADMIN_PASSWORD=SmartServe@2026Admin
 ENV JAVA_OPTS="-Xms256m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
