@@ -15,7 +15,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY .mvn .mvn
 COPY mvnw .
-RUN chmod +x mvnw
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 
 # Download dependencies offline (cached layer)
 # If offline flag fails in isolated environments, fall back seamlessly
@@ -51,7 +51,7 @@ RUN chown -R smartserve:smartserve /app
 USER smartserve:smartserve
 
 # Expose standard Spring Boot HTTP application port
-EXPOSE 8080
+EXPOSE 8081
 
 # Environment variables with container defaults
 # Note: For Docker on Windows host, host.docker.internal connects back to the host MongoDB service
